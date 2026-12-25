@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>關西家族旅行｜餐廳首選・備選</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2933;--mut:#6b7785;--line:#dde2e8;--acc:#2563eb;--ok:#15803d;--ed:#b45309;--no:#b91c1c}
+@media (prefers-color-scheme:dark){:root{--bg:#12161b;--card:#1b2128;--ink:#e6e9ed;--mut:#9aa5b1;--line:#2d353e;--acc:#6ea0ff;--ok:#4ade80;--ed:#fbbf24;--no:#f87171}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px}
+h1{font-size:17px;margin:0 0 6px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bar button,.bar select{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+.bar button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.stat{font-size:12px;color:var(--mut)}
+main{max-width:980px;margin:0 auto;padding:12px 16px 80px}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ed);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--mut);margin:10px 0}
+.meal{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:16px 0}
+.meal h2{font-size:16px;margin:0}
+.meal .sub{font-size:12px;color:var(--mut);margin:2px 0 8px}
+.meal.wait{opacity:.6}
+.pick{font-size:13px;margin:6px 0 4px;padding:6px 8px;border-radius:8px;background:rgba(37,99,235,.08)}
+.shop{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.shop.s-first{border-left:5px solid var(--ok)}.shop.s-backup{border-left:5px solid var(--ed)}.shop.s-no{opacity:.55;border-left:5px solid var(--no)}
+.t{font-weight:700}.jp{font-size:12px;color:var(--mut);margin-left:4px}
+.tag{font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--mut);margin-left:4px;white-space:nowrap}
+.tag.m1{color:var(--ok);border-color:var(--ok)}.tag.m2{color:var(--ed);border-color:var(--ed)}
+.rate{font-size:14px;font-weight:600;margin-top:4px}.rate a{font-weight:400;font-size:13px}
+.kv{display:grid;grid-template-columns:5.5em 1fr;gap:2px 8px;font-size:13px;margin-top:6px}
+.kv b{color:var(--mut);font-weight:500}
+.rev{font-size:13px;margin:6px 0 0;padding-left:18px}
+.warn{font-size:13px;color:var(--no);margin-top:4px}
+a{color:var(--acc);word-break:break-all}
+.dec{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dec label{border:1px solid var(--line);border-radius:8px;padding:4px 12px;cursor:pointer;font-size:13px;user-select:none}
+.dec input{display:none}
+.dec label:has(input:checked){background:var(--acc);color:#fff;border-color:var(--acc)}
+textarea{width:100%;margin-top:8px;min-height:34px;font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#outWrap{display:none}#out{min-height:200px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🍱 關西家族旅行｜餐廳首選・備選</h1>
+  <div class="bar">
+    <select id="jump"></select>
+    <button class="p" id="copy">📋 複製我的選擇</button>
+    <button id="reset">清除全部</button>
+    <span class="stat" id="stat"></span>
+  </div>
+</header>
+<main>
+  <div class="note">每一餐選 <b>1 家首選</b>，備選可以選多家；不想去的標「不要」。選擇會自動存在這台裝置的瀏覽器。選完按「複製我的選擇」，貼回給 Claude 就會更新路書。<br>資料來源：Muse 查詢社群與官網（2026-12），營業時間與預約方式以出發前官網為準。標 <span class="tag m1">Muse 首選</span><span class="tag m2">Muse 備案</span> 是 Muse 的建議，僅供參考。</div>
+  <div id="list"></div>
+  <div id="outWrap"><textarea id="out" readonly></textarea></div>
+</main>
+<script src="meals-data.js"></script>
+<script>
+/* DATA：Claude 依 Muse 回報填入。shops 空白的餐會顯示「Muse 查詢中」。 */
+const DATA = [
+ {id:"d1-dinner", day:"2/24（三）", meal:"晚餐", where:"京都站八條口周邊", people:"8 人", time:"18:30", shops:[]},
+ {id:"d2-breakfast", day:"2/25（四）、2/26（五）", meal:"早餐", where:"京都 VISCHIO 附近", people:"8 人", time:"7:00～8:30", shops:[]},
+ {id:"d2-lunch", day:"2/25（四）", meal:"午餐", where:"京都鐵道博物館、梅小路", people:"8 人", time:"12:30", shops:[]},
+ {id:"d2-dinner", day:"2/25（四）", meal:"晚餐", where:"京都站周邊", people:"8 人", time:"17:00", shops:[]},
+ {id:"d3-lunch", day:"2/26（五）", meal:"午餐", where:"宇治", people:"8 人", time:"11:30", shops:[]},
+ {id:"d3-dinner", day:"2/26（五）", meal:"早晚餐", where:"祇園（近祇園四條站）", people:"8 人", time:"16:45", shops:[]},
+ {id:"osaka-breakfast", day:"2/27～3/03", meal:"早餐", where:"大阪 Citadines 難波附近", people:"9 人", time:"7:00～9:00", shops:[]},
+ {id:"d4-lunch", day:"2/27（六）", meal:"午餐", where:"大阪城公園", people:"8 人", time:"12:00", shops:[]},
+ {id:"d4-dinner", day:"2/27（六）", meal:"九人團聚晚餐（要包廂）", where:"難波／心齋橋／天王寺", people:"9 人", time:"18:30", shops:[]},
+ {id:"d5-lunch", day:"2/28（日）", meal:"午餐", where:"奈良東大寺一帶", people:"9 人", time:"12:00", shops:[]},
+ {id:"d5-dinner", day:"2/28（日）", meal:"晚餐", where:"飯店附近（奈良回來，累）", people:"9 人", time:"17:00", shops:[]},
+ {id:"d6-lunch", day:"3/01（一）", meal:"午餐", where:"天保山 Marketplace", people:"9 人", time:"12:30", shops:[]},
+ {id:"d6-dinner", day:"3/01（一）", meal:"晚餐", where:"天保山 Marketplace", people:"9 人", time:"17:30", shops:[]},
+ {id:"d7-lunch", day:"3/02（二）", meal:"午餐", where:"USJ 園內", people:"9 人", time:"12:00", shops:[]},
+ {id:"d7-dinner", day:"3/02（二）", meal:"晚餐", where:"飯店附近（USJ 回來，累）", people:"9 人", time:"17:00", shops:[]},
+ {id:"d8-lunch", day:"3/03（三）", meal:"外帶午餐（Rapi:t 上吃）", where:"南海難波站、高島屋 B1", people:"9 人", time:"11:30", shops:[]}
+];
+/* shop 欄位：{name, jp, map, rating:{g:4.3, n:1234, tabelog:3.52}, type, price, walk, open, reserve, kids, reviews:[{t,url}], warn, muse:"首選"|"備案"|""}
+   map 沒填時自動用日文店名產生 Google 地圖搜尋連結（手機會直接開 Google Maps App）。 */
+/* 店家資料放在同資料夾的「meals-data.js」（window.MEAL_SHOPS = {餐id: [店...]}），方便逐批更新 */
+Object.entries(window.MEAL_SHOPS||{}).forEach(([id,shops])=>{const m=DATA.find(x=>x.id===id); if(m) m.shops=shops;});
+const KEY="osaka-meal-pick-v1";
+let S={}; try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sid=(m,i)=>m.id+"#"+i;
+function render(){
+  const L=document.getElementById("list"); L.innerHTML="";
+  const J=document.getElementById("jump"); J.innerHTML='<option value="">跳到…</option>';
+  DATA.forEach(m=>{
+    J.insertAdjacentHTML("beforeend",`<option value="${m.id}">${esc(m.day)} ${esc(m.meal)}${m.shops.length?"":"（查詢中）"}</option>`);
+    const first=m.shops.findIndex((s,i)=>S[sid(m,i)]==="first");
+    const backs=m.shops.map((s,i)=>S[sid(m,i)]==="backup"?s.name:null).filter(Boolean);
+    let h=`<section class="meal ${m.shops.length?"":"wait"}" id="${m.id}"><h2>${esc(m.day)}｜${esc(m.meal)}</h2>
+      <div class="sub">${esc(m.where)}・${esc(m.people)}・${esc(m.time)}</div>`;
+    if(!m.shops.length){h+=`<div class="sub">⏳ Muse 查詢中，回來後會填上。</div></section>`;L.insertAdjacentHTML("beforeend",h);return}
+    h+=`<div class="pick">✅ 首選：<b>${first>=0?esc(m.shops[first].name):"未選"}</b>　🔸 備選：${backs.length?esc(backs.join("、")):"未選"}</div>`;
+    m.shops.forEach((s,i)=>{
+      const v=S[sid(m,i)]||"", cls=v==="first"?"s-first":v==="backup"?"s-backup":v==="no"?"s-no":"";
+      const tag=s.muse==="首選"?'<span class="tag m1">Muse 首選</span>':s.muse==="備案"?'<span class="tag m2">Muse 備案</span>':"";
+      const row=(k,x)=>x?`<b>${k}</b><span>${esc(x)}</span>`:"";
+      const R=s.rating||{}, mapUrl=s.map||("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s.jp||s.name));
+      const stars=[R.g!=null?`⭐ Google ${R.g}${R.n?`（${Number(R.n).toLocaleString()} 則）`:""}`:"⭐ Google 評分待補",R.tabelog?`Tabelog ${R.tabelog}`:""].filter(Boolean).join("　");
+      h+=`<div class="shop ${cls}"><div><span class="t">${esc(s.name)}</span>${s.jp?`<span class="jp">${esc(s.jp)}</span>`:""}${tag}</div>
+        <div class="rate">${esc(stars)}　<a href="${esc(mapUrl)}" target="_blank" rel="noopener">📍 Google 地圖看評論與照片</a></div>
+        <div class="kv">${row("類型・價格",[s.type,s.price].filter(Boolean).join("｜"))}${row("距離",s.walk)}${row("營業",s.open)}${row("預約・座位",s.reserve)}${row("小孩・推車",s.kids)}</div>
+        ${(s.reviews||[]).length?`<ul class="rev">${s.reviews.map(r=>`<li>${esc(r.t)}${r.url?` <a href="${esc(r.url)}" target="_blank" rel="noopener">來源</a>`:""}</li>`).join("")}</ul>`:""}
+        ${s.warn?`<div class="warn">⚠️ ${esc(s.warn)}</div>`:""}
+        <div class="dec">${[["first","首選"],["backup","備選"],["no","不要"],["","未定"]].map(([val,lab])=>`<label><input type="radio" name="${sid(m,i)}" value="${val}" ${v===val?"checked":""}><span>${lab}</span></label>`).join("")}</div></div>`;
+    });
+    h+=`<textarea data-note="${m.id}" placeholder="這一餐的備註（例如：想吃燒肉、要靠近車站）">${esc(S["note:"+m.id]||"")}</textarea></section>`;
+    L.insertAdjacentHTML("beforeend",h);
+  });
+  stat();
+}
+function stat(){
+  const ready=DATA.filter(m=>m.shops.length), done=ready.filter(m=>m.shops.some((s,i)=>S[sid(m,i)]==="first"));
+  document.getElementById("stat").textContent=`已回 ${ready.length}/${DATA.length} 餐，已選首選 ${done.length}/${ready.length}`;
+}
+document.addEventListener("change",e=>{
+  const t=e.target; if(t.type!=="radio") return;
+  const [mid]=t.name.split("#");
+  if(t.value==="first"){ // 一餐只能有一家首選：其他首選改成備選
+    const m=DATA.find(x=>x.id===mid);
+    m.shops.forEach((s,i)=>{const k=sid(m,i); if(k!==t.name&&S[k]==="first") S[k]="backup"});
+  }
+  if(t.value) S[t.name]=t.value; else delete S[t.name];
+  save(); const y=scrollY; render(); scrollTo(0,y);
+});
+document.addEventListener("input",e=>{const id=e.target.dataset.note; if(id){S["note:"+id]=e.target.value; save()}});
+document.getElementById("jump").onchange=e=>{const el=document.getElementById(e.target.value); if(el) el.scrollIntoView({behavior:"smooth"}); e.target.value=""};
+document.getElementById("reset").onclick=()=>{if(confirm("確定清除全部選擇？")){S={};save();render()}};
+document.getElementById("copy").onclick=()=>{
+  const lines=["【餐廳選擇】"];
+  DATA.forEach(m=>{
+    if(!m.shops.length) return;
+    const pick=k=>m.shops.filter((s,i)=>S[sid(m,i)]===k).map(s=>s.name);
+    const f=pick("first"), b=pick("backup"), n=pick("no"), note=S["note:"+m.id];
+    lines.push(`${m.day} ${m.meal}｜首選：${f[0]||"未選"}｜備選：${b.join("、")||"無"}${n.length?`｜不要：${n.join("、")}`:""}${note?`｜備註：${note}`:""}`);
+  });
+  const t=lines.join("\n"), O=document.getElementById("out");
+  O.value=t; document.getElementById("outWrap").style.display="block";
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert("已複製，貼回給 Claude 即可"),()=>{O.select();alert("請手動複製下方文字")});
+};
+render();
+</script>
+</body>
+</html>
