@@ -69,6 +69,206 @@ window.MEAL_SHOPS = {
     }
    ],
    "warn": "熱湯鍋在幼兒面前要小心；剛下飛機會比較累"
+  },
+  {
+   "isNew": true,
+   "muse": "首選",
+   "reviews": [
+    {
+     "t": "Tabelog",
+     "url": "https://tabelog.com/kyoto/A2601/A260101/26033908/"
+    }
+   ],
+   "rating": {
+    "g": 4.2,
+    "n": 96,
+    "tabelog": 3.44
+   },
+   "map": "https://maps.google.com/?cid=10511888084494884675",
+   "name": "うおまん（都飯店內和食，有包廂）",
+   "jp": "和食 うおまん 都ホテル 京都八条店",
+   "type": "日本料理、豆腐、鍋",
+   "price": "官方晚餐預算 ¥4,000～5,000（實際口碑偏高，先確認套餐）",
+   "walk": "飯店步行約 3～4 分",
+   "open": "週三 17:00～21:00，無休",
+   "reserve": "可訂，6／8／10～20 人包廂；包廂費每組 ¥5,000",
+   "kids": "可推嬰兒車、輪椅可入、嬰幼兒可、全席禁菸",
+   "warn": "訂位時確認 ¥6,000 內的套餐，含包廂費、服務費"
+  },
+  {
+   "isNew": true,
+   "muse": "備案",
+   "reviews": [
+    {
+     "t": "Tabelog",
+     "url": "https://tabelog.com/kyoto/A2601/A260101/26026012/"
+    }
+   ],
+   "rating": {
+    "g": 4.1,
+    "n": 1468,
+    "tabelog": 3.48
+   },
+   "map": "https://maps.google.com/?cid=7666390866871375783",
+   "name": "そば酒房 徳兵衛（蕎麥和食，兒童設備最齊）",
+   "jp": "そば酒房 徳兵衛",
+   "type": "蕎麥、日本料理、居酒屋",
+   "price": "晚餐 ¥3,000～4,000",
+   "walk": "京都站大樓東區 2F，約 7～9 分",
+   "open": "週三 11:00～22:30（1 月起平日到 22:00）",
+   "reserve": "可訂，8 人包廂，限 2 小時",
+   "kids": "有兒童椅、兒童餐，可推嬰兒車、全席禁菸",
+   "warn": "要穿過車站，路比較遠"
+  },
+  {
+   "isNew": true,
+   "muse": "",
+   "reviews": [
+    {
+     "t": "Tabelog",
+     "url": "https://tabelog.com/kyoto/A2601/A260101/26033164/"
+    }
+   ],
+   "rating": {
+    "g": 4.6,
+    "n": 3055,
+    "tabelog": 3.44
+   },
+   "map": "https://maps.google.com/?cid=997855763718594631",
+   "name": "つじや 八條口店（炭火串燒）",
+   "jp": "京都炭火串焼つじや 京都駅八条口店",
+   "type": "串燒、鍋",
+   "price": "晚餐 ¥4,000～5,000",
+   "walk": "約 5～7 分",
+   "open": "週三 17:00～23:30",
+   "reserve": "可訂，8 人半包廂",
+   "kids": "全席禁菸",
+   "warn": "座位分 1～3F，3F 是和式座位，問電梯"
+  },
+  {
+   "isNew": true,
+   "muse": "",
+   "reviews": [
+    {
+     "t": "Tabelog",
+     "url": "https://tabelog.com/kyoto/A2601/A260101/26016056/"
+    }
+   ],
+   "rating": {
+    "g": 4,
+    "n": 395,
+    "tabelog": 3.43
+   },
+   "map": "https://maps.google.com/?cid=2781065859130096465",
+   "name": "ずっころばし（鮮魚創作和食，8 人包廂）",
+   "jp": "御肴ずっころばし",
+   "type": "創作和食、海鮮",
+   "price": "晚餐 ¥4,000～5,000",
+   "walk": "八條口 3 分",
+   "open": "週三 16:00～23:00",
+   "reserve": "可訂，8 人包廂，最長 2.5 小時",
+   "kids": "可帶小孩、全席禁菸",
+   "warn": ""
+  },
+  {
+   "isNew": true,
+   "muse": "",
+   "reviews": [
+    {
+     "t": "Tabelog",
+     "url": "https://tabelog.com/kyoto/A2601/A260101/26006664/"
+    }
+   ],
+   "rating": {
+    "g": 3.5,
+    "n": 185,
+    "tabelog": 3.25
+   },
+   "map": "https://maps.google.com/?cid=12605685400563610172",
+   "name": "宝や 八條口（燒鳥包廂）",
+   "jp": "個室空間 炭火焼鳥 宝や 八条口店",
+   "type": "燒鳥、鍋",
+   "price": "晚餐 ¥3,000～4,000",
+   "walk": "八條口往南 2 分",
+   "open": "週三 17:00～23:20",
+   "reserve": "可訂，2F 兩間 4～8 人包廂可打通",
+   "kids": "可帶小孩、全席禁菸",
+   "warn": "包廂在 2F，是要脫鞋的下沉座"
+  },
+  {
+   "isNew": true,
+   "muse": "",
+   "reviews": [
+    {
+     "t": "Tabelog",
+     "url": "https://tabelog.com/kyoto/A2601/A260101/26043801/"
+    }
+   ],
+   "rating": {
+    "g": 4.5,
+    "n": 394,
+    "tabelog": 3.07
+   },
+   "map": "https://maps.google.com/?cid=7248556776381112127",
+   "name": "じぶんどき（全包廂，2025 新開）",
+   "jp": "全席個室 じぶんどき 京都駅前店",
+   "type": "天婦羅、創作料理",
+   "price": "晚餐 ¥4,000～5,000",
+   "walk": "八條西口 1 分（6F）",
+   "open": "週三 17:00～23:00",
+   "reserve": "可訂，全包廂；8 人房型查不到",
+   "kids": "輪椅可入",
+   "warn": "能不能帶小孩查不到"
+  },
+  {
+   "isNew": true,
+   "muse": "",
+   "reviews": [
+    {
+     "t": "Tabelog",
+     "url": "https://tabelog.com/kyoto/A2601/A260101/26022311/"
+    }
+   ],
+   "rating": {
+    "g": 3.9,
+    "n": 583,
+    "tabelog": 3.34
+   },
+   "map": "https://maps.google.com/?cid=15288548056985391749",
+   "name": "京町しずく（創作京料理包廂）",
+   "jp": "全席個室 京町しずく 京都駅前店",
+   "type": "海鮮、燒鳥",
+   "price": "晚餐 ¥4,000～5,000",
+   "walk": "在車站北側，約 8～10 分",
+   "open": "週三 17:00～23:00",
+   "reserve": "可訂，8 人包廂",
+   "kids": "查不到",
+   "warn": "分菸；要穿到北側"
+  },
+  {
+   "isNew": true,
+   "muse": "",
+   "reviews": [
+    {
+     "t": "Tabelog",
+     "url": "https://tabelog.com/kyoto/A2601/A260101/26000147/"
+    }
+   ],
+   "rating": {
+    "g": 3.6,
+    "n": 261,
+    "tabelog": 3.46
+   },
+   "map": "https://maps.google.com/?cid=17370299502483352355",
+   "name": "とり八（みやこみち燒鳥）",
+   "jp": "とり八",
+   "type": "燒鳥、雞料理",
+   "price": "晚餐 ¥3,000～4,000",
+   "walk": "近鐵名店街，約 4～5 分",
+   "open": "週三 11:00～22:00",
+   "reserve": "可訂，無包廂，48 席",
+   "kids": "嬰幼兒可、可推嬰兒車、全席禁菸",
+   "warn": "小店，8 人同桌不確定"
   }
  ],
  "d2-breakfast": [
@@ -168,6 +368,290 @@ window.MEAL_SHOPS = {
     }
    ],
    "warn": "2/26 要 8:15 前吃完，時間可能來不及；適合大人分組體驗"
+  },
+  {
+   "isNew": true,
+   "muse": "首選",
+   "reviews": [
+    {
+     "t": "Tabelog 口コミ",
+     "url": "https://tabelog.com/kyoto/A2601/A260101/26044185/dtlrvwlst/B520955450/"
+    }
+   ],
+   "rating": {
+    "g": 4.4,
+    "n": 159,
+    "tabelog": 3.14
+   },
+   "map": "https://maps.google.com/?cid=16958089420482827752",
+   "name": "Komeda 咖啡 八條口（新店）",
+   "jp": "コメダ珈琲店 京都駅八条口店",
+   "type": "喫茶晨間套餐",
+   "price": "約 ¥1,000 內",
+   "walk": "約 4 分",
+   "open": "7:00 開，無休",
+   "reserve": "不能預約",
+   "kids": "兒童菜單、尿布台、全席禁菸",
+   "warn": "在 2 樓，推車動線先確認"
+  },
+  {
+   "isNew": true,
+   "muse": "首選",
+   "reviews": [
+    {
+     "t": "Tabelog 口コミ",
+     "url": "https://tabelog.com/kyoto/A2601/A260101/26013035/dtlrvwlst/B489902493/"
+    }
+   ],
+   "rating": {
+    "g": 3.9,
+    "n": 1163,
+    "tabelog": 3.13
+   },
+   "map": "https://maps.google.com/?cid=2763204897594434533",
+   "name": "やよい軒 八條口（和定食）",
+   "jp": "やよい軒 京都駅八条口店",
+   "type": "和定食早餐",
+   "price": "鮭魚早餐約 ¥510",
+   "walk": "約 8 分",
+   "open": "7:00 開",
+   "reserve": "Tabelog 寫可預約，電話確認 8 人",
+   "kids": "全席禁菸",
+   "warn": "觸控機點餐，8 人會手忙腳亂"
+  },
+  {
+   "isNew": true,
+   "muse": "備案",
+   "reviews": [
+    {
+     "t": "Tabelog 口コミ",
+     "url": "https://tabelog.com/kyoto/A2601/A260101/26041264/dtlrvwlst/B525975879/"
+    }
+   ],
+   "rating": {
+    "g": 4.5,
+    "n": 406,
+    "tabelog": 3.42
+   },
+   "map": "https://maps.google.com/?cid=13332628368771029966",
+   "name": "OMOFU（都飯店 B1 咖啡，有 8 人圓桌）",
+   "jp": "OMOFU（都ホテル京都八条 B1）",
+   "type": "飯店咖啡廳",
+   "price": "一般 ¥1,000～2,000；早餐盤 ¥4,000",
+   "walk": "約 7 分",
+   "open": "7:00 開",
+   "reserve": "不能預約，有一張 8 人圓桌",
+   "kids": "嬰幼兒可、可推嬰兒車、全席禁菸",
+   "warn": "全員點早餐盤會很貴"
+  },
+  {
+   "isNew": true,
+   "muse": "",
+   "reviews": [
+    {
+     "t": "整理",
+     "url": "https://kyoto.morning-breakfast.com/hoshino-coffee-asty-kyoto/"
+    }
+   ],
+   "rating": {
+    "g": 3.7,
+    "n": 918,
+    "tabelog": 3.18
+   },
+   "map": "https://maps.google.com/?cid=3813187214017679982",
+   "name": "星乃珈琲 ASTY（厚片吐司）",
+   "jp": "星乃珈琲店 アスティ京都店",
+   "type": "喫茶晨間套餐",
+   "price": "約 ¥1,000～2,000",
+   "walk": "約 6 分",
+   "open": "7:00 開",
+   "reserve": "不能預約，48 席",
+   "kids": "可帶小孩、全席禁菸",
+   "warn": "沙發隔間，8 人容易被拆開"
+  },
+  {
+   "isNew": true,
+   "muse": "",
+   "reviews": [
+    {
+     "t": "Tabelog",
+     "url": "https://tabelog.com/kyoto/A2601/A260101/26011732/"
+    }
+   ],
+   "rating": {
+    "g": 3.9,
+    "n": 1390,
+    "tabelog": 3.26
+   },
+   "map": "https://maps.google.com/?cid=11146342155727327202",
+   "name": "なか卯 八條口（最近的救急選項）",
+   "jp": "なか卯 京都八条口店",
+   "type": "丼飯、烏龍麵、早餐定食",
+   "price": "早餐 ¥290 起",
+   "walk": "約 2 分",
+   "open": "4:00～翌 3:00",
+   "reserve": "不能預約",
+   "kids": "兒童菜單",
+   "warn": "速食店節奏，不適合久坐"
+  },
+  {
+   "isNew": true,
+   "muse": "",
+   "reviews": [
+    {
+     "t": "Tabelog",
+     "url": "https://tabelog.com/kyoto/A2601/A260101/26008995/"
+    }
+   ],
+   "rating": {
+    "g": 2.1,
+    "n": 351,
+    "tabelog": 3.27
+   },
+   "map": "https://maps.google.com/?cid=9910180867026603372",
+   "name": "京喫茶 潤（みやこみち）",
+   "jp": "京喫茶 潤 京都駅店",
+   "type": "喫茶、和定食",
+   "price": "約 ¥1,000 內",
+   "walk": "約 5 分",
+   "open": "6:50 開（說法不一）",
+   "reserve": "不能預約，38 席",
+   "kids": "全席禁菸",
+   "warn": "Google 只有 2.1 分，先看評論"
+  },
+  {
+   "isNew": true,
+   "muse": "首選",
+   "reviews": [
+    {
+     "t": "官方",
+     "url": "https://www.daiei.co.jp/stores/4469/"
+    }
+   ],
+   "rating": {
+    "g": 3.8,
+    "n": 1451
+   },
+   "map": "https://maps.google.com/?cid=2168024235824787899",
+   "name": "KOHYO 超市（前一晚買，最推）",
+   "jp": "KOHYO京都店（イオンモールKYOTO）",
+   "type": "大型超市",
+   "price": "最省",
+   "walk": "約 6～8 分",
+   "open": "到 22:00",
+   "reserve": "—",
+   "kids": "一次買齊 8 人份",
+   "warn": "建議 19:30～20:30 去；當天到期的便當壽司別留到隔天"
+  },
+  {
+   "isNew": true,
+   "muse": "備案",
+   "reviews": [
+    {
+     "t": "官方",
+     "url": "https://www.kinshostore.co.jp/store/kyoto/"
+    }
+   ],
+   "rating": {
+    "g": 4,
+    "n": 459
+   },
+   "map": "https://maps.google.com/?cid=13353899895675346651",
+   "name": "Harves 超市（みやこみち，最近）",
+   "jp": "ハーベス京都店",
+   "type": "車站食品館",
+   "price": "",
+   "walk": "約 3～4 分",
+   "open": "到 21:00",
+   "reserve": "—",
+   "kids": "飯糰、便當、麵包",
+   "warn": "牛奶水果選擇較少"
+  },
+  {
+   "isNew": true,
+   "muse": "",
+   "reviews": [
+    {
+     "t": "ASTY 官方",
+     "url": "https://www.asty-kyoto.co.jp/asty_kyoto/store/168/"
+    }
+   ],
+   "rating": {
+    "g": 3.5,
+    "n": 90
+   },
+   "map": "https://maps.google.com/?cid=10491712824443231378",
+   "name": "DONQ ASTY（前一晚買麵包）",
+   "jp": "ドンク アスティ京都店",
+   "type": "麵包",
+   "price": "",
+   "walk": "約 4～5 分",
+   "open": "到 21:00",
+   "reserve": "—",
+   "kids": "迷你可頌好分",
+   "warn": ""
+  },
+  {
+   "isNew": true,
+   "muse": "",
+   "reviews": [],
+   "rating": {
+    "g": 3.7,
+    "n": 243
+   },
+   "map": "https://maps.google.com/?cid=18262556529365220818",
+   "name": "成城石井 Kotochika（晚到 22:30）",
+   "jp": "成城石井 コトチカ京都店",
+   "type": "超市",
+   "price": "偏貴",
+   "walk": "往北側地下，約 8～10 分",
+   "open": "到 22:30",
+   "reserve": "—",
+   "kids": "",
+   "warn": "沒有生鮮、冷凍"
+  },
+  {
+   "isNew": true,
+   "muse": "",
+   "reviews": [],
+   "rating": {
+    "g": 4,
+    "n": 8878
+   },
+   "map": "https://maps.google.com/?cid=16266142694551245031",
+   "name": "JR 京都伊勢丹 地下街（熟食、和菓子）",
+   "jp": "ジェイアール京都伊勢丹 デパ地下",
+   "type": "百貨地下街",
+   "price": "偏高",
+   "walk": "穿站到北側，約 8～10 分",
+   "open": "到 20:00",
+   "reserve": "—",
+   "kids": "清淡熟食適合長輩",
+   "warn": "最早打烊、人多"
+  },
+  {
+   "isNew": true,
+   "muse": "",
+   "reviews": [
+    {
+     "t": "官方",
+     "url": "https://lopia.jp/shops/kyotoyodobashi"
+    }
+   ],
+   "rating": {
+    "g": 4,
+    "n": 1900
+   },
+   "map": "https://maps.google.com/?cid=5782959923780187242",
+   "name": "LOPIA 京都 Yodobashi（大包裝）",
+   "jp": "ロピア 京都ヨドバシ店",
+   "type": "超市（大包裝）",
+   "price": "最省",
+   "walk": "北側 B2，約 10 分",
+   "open": "到 21:00",
+   "reserve": "—",
+   "kids": "",
+   "warn": "最遠，大包裝容易吃不完"
   }
  ],
  "d2-lunch": [
