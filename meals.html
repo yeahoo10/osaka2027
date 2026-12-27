@@ -26,7 +26,8 @@ main{max-width:980px;margin:0 auto;padding:12px 16px 80px}
 .shop.s-first{border-left:5px solid var(--ok)}.shop.s-backup{border-left:5px solid var(--ed)}.shop.s-no{opacity:.55;border-left:5px solid var(--no)}
 .t{font-weight:700}.jp{font-size:12px;color:var(--mut);margin-left:4px}
 .tag{font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--mut);margin-left:4px;white-space:nowrap}
-.tag.m1{color:var(--ok);border-color:var(--ok)}.tag.m2{color:var(--ed);border-color:var(--ed)}
+.tag.m1{color:var(--ok);border-color:var(--ok)}.tag.m2{color:var(--ed);border-color:var(--ed)}.tag.m3{color:#fff;background:var(--acc);border-color:var(--acc)}
+.hid{margin-top:6px;font-size:12px;padding:4px 10px;border:1px dashed var(--line);border-radius:8px;background:none;color:var(--mut);cursor:pointer}
 .rate{font-size:14px;font-weight:600;margin-top:4px}.rate a{font-weight:400;font-size:13px}
 .kv{display:grid;grid-template-columns:5.5em 1fr;gap:2px 8px;font-size:13px;margin-top:6px}
 .kv b{color:var(--mut);font-weight:500}
@@ -52,7 +53,7 @@ textarea{width:100%;margin-top:8px;min-height:34px;font:inherit;font-size:13px;p
   </div>
 </header>
 <main>
-  <div class="note">每一餐選 <b>1 家首選</b>，備選可以選多家；不想去的標「不要」。選擇會自動存在這台裝置的瀏覽器。選完按「複製我的選擇」，貼回給 Claude 就會更新路書。<br>資料來源：Muse 查詢社群與官網（2026-12），營業時間與預約方式以出發前官網為準。標 <span class="tag m1">Muse 首選</span><span class="tag m2">Muse 備案</span> 是 Muse 的建議，僅供參考。</div>
+  <div class="note">每一餐選 <b>1 家首選</b>，備選可以選多家；不想去的按「放棄（隱藏）」，那家就會收起來，減少雜訊；想找回來按該餐下方「顯示已放棄」。選擇會自動存在這台裝置的瀏覽器。選完按「複製我的選擇」，貼回給 Claude 就會更新路書。<br>資料來源：Muse 查詢社群與官網（2026-12），營業時間與預約方式以出發前官網為準。標 <span class="tag m1">Muse 首選</span><span class="tag m2">Muse 備案</span> 是 Muse 的建議，僅供參考。</div>
   <div id="list"></div>
   <div id="outWrap"><textarea id="out" readonly></textarea></div>
 </main>
@@ -86,6 +87,7 @@ let S={}; try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const sid=(m,i)=>m.id+"#"+i;
+const SHOW=new Set(); // 哪幾餐暫時顯示已放棄的店（不存檔）
 function render(){
   const L=document.getElementById("list"); L.innerHTML="";
   const J=document.getElementById("jump"); J.innerHTML='<option value="">跳到…</option>';
@@ -97,19 +99,22 @@ function render(){
       <div class="sub">${esc(m.where)}・${esc(m.people)}・${esc(m.time)}</div>`;
     if(!m.shops.length){h+=`<div class="sub">⏳ Muse 查詢中，回來後會填上。</div></section>`;L.insertAdjacentHTML("beforeend",h);return}
     h+=`<div class="pick">✅ 首選：<b>${first>=0?esc(m.shops[first].name):"未選"}</b>　🔸 備選：${backs.length?esc(backs.join("、")):"未選"}</div>`;
+    const nHid=m.shops.filter((s,i)=>S[sid(m,i)]==="no").length;
     m.shops.forEach((s,i)=>{
+      if(S[sid(m,i)]==="no"&&!SHOW.has(m.id)) return;
       const v=S[sid(m,i)]||"", cls=v==="first"?"s-first":v==="backup"?"s-backup":v==="no"?"s-no":"";
       const tag=s.muse==="首選"?'<span class="tag m1">Muse 首選</span>':s.muse==="備案"?'<span class="tag m2">Muse 備案</span>':"";
       const row=(k,x)=>x?`<b>${k}</b><span>${esc(x)}</span>`:"";
       const R=s.rating||{}, mapUrl=s.map||("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s.jp||s.name));
       const stars=[R.g!=null?`⭐ Google ${R.g}${R.n?`（${Number(R.n).toLocaleString()} 則）`:""}`:"⭐ Google 評分待補",R.tabelog?`Tabelog ${R.tabelog}`:""].filter(Boolean).join("　");
-      h+=`<div class="shop ${cls}"><div><span class="t">${esc(s.name)}</span>${s.jp?`<span class="jp">${esc(s.jp)}</span>`:""}${tag}</div>
+      h+=`<div class="shop ${cls}"><div><span class="t">${esc(s.name)}</span>${s.jp?`<span class="jp">${esc(s.jp)}</span>`:""}${tag}${s.isNew?'<span class="tag m3">新</span>':""}</div>
         <div class="rate">${esc(stars)}　<a href="${esc(mapUrl)}" target="_blank" rel="noopener">📍 Google 地圖看評論與照片</a></div>
         <div class="kv">${row("類型・價格",[s.type,s.price].filter(Boolean).join("｜"))}${row("距離",s.walk)}${row("營業",s.open)}${row("預約・座位",s.reserve)}${row("小孩・推車",s.kids)}</div>
         ${(s.reviews||[]).length?`<ul class="rev">${s.reviews.map(r=>`<li>${esc(r.t)}${r.url?` <a href="${esc(r.url)}" target="_blank" rel="noopener">來源</a>`:""}</li>`).join("")}</ul>`:""}
         ${s.warn?`<div class="warn">⚠️ ${esc(s.warn)}</div>`:""}
-        <div class="dec">${[["first","首選"],["backup","備選"],["no","不要"],["","未定"]].map(([val,lab])=>`<label><input type="radio" name="${sid(m,i)}" value="${val}" ${v===val?"checked":""}><span>${lab}</span></label>`).join("")}</div></div>`;
+        <div class="dec">${[["first","首選"],["backup","備選"],["no","放棄（隱藏）"],["","未定"]].map(([val,lab])=>`<label><input type="radio" name="${sid(m,i)}" value="${val}" ${v===val?"checked":""}><span>${lab}</span></label>`).join("")}</div></div>`;
     });
+    if(nHid) h+=`<button class="hid" data-toggle="${m.id}">${SHOW.has(m.id)?"收起已放棄的店":`顯示已放棄的 ${nHid} 家`}</button>`;
     h+=`<textarea data-note="${m.id}" placeholder="這一餐的備註（例如：想吃燒肉、要靠近車站）">${esc(S["note:"+m.id]||"")}</textarea></section>`;
     L.insertAdjacentHTML("beforeend",h);
   });
@@ -129,6 +134,7 @@ document.addEventListener("change",e=>{
   if(t.value) S[t.name]=t.value; else delete S[t.name];
   save(); const y=scrollY; render(); scrollTo(0,y);
 });
+document.addEventListener("click",e=>{const id=e.target.dataset&&e.target.dataset.toggle; if(!id) return; SHOW.has(id)?SHOW.delete(id):SHOW.add(id); const y=scrollY; render(); scrollTo(0,y)});
 document.addEventListener("input",e=>{const id=e.target.dataset.note; if(id){S["note:"+id]=e.target.value; save()}});
 document.getElementById("jump").onchange=e=>{const el=document.getElementById(e.target.value); if(el) el.scrollIntoView({behavior:"smooth"}); e.target.value=""};
 document.getElementById("reset").onclick=()=>{if(confirm("確定清除全部選擇？")){S={};save();render()}};
@@ -138,7 +144,7 @@ document.getElementById("copy").onclick=()=>{
     if(!m.shops.length) return;
     const pick=k=>m.shops.filter((s,i)=>S[sid(m,i)]===k).map(s=>s.name);
     const f=pick("first"), b=pick("backup"), n=pick("no"), note=S["note:"+m.id];
-    lines.push(`${m.day} ${m.meal}｜首選：${f[0]||"未選"}｜備選：${b.join("、")||"無"}${n.length?`｜不要：${n.join("、")}`:""}${note?`｜備註：${note}`:""}`);
+    lines.push(`${m.day} ${m.meal}｜首選：${f[0]||"未選"}｜備選：${b.join("、")||"無"}${n.length?`｜放棄：${n.join("、")}`:""}${note?`｜備註：${note}`:""}`);
   });
   const t=lines.join("\n"), O=document.getElementById("out");
   O.value=t; document.getElementById("outWrap").style.display="block";
